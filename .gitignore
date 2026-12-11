@@ -1,0 +1,16 @@
+# Local credentials and IDE files
+.env
+.env.*
+*.pem
+*.pfx
+*.key
+.vscode/
+.idea/
+
+# Review inputs, recordings and scratch output
+cv/
+*.zip
+*.pdf
+*.wav
+*.webm
+tmp/
