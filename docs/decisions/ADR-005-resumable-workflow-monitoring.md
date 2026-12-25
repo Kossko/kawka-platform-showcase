@@ -6,7 +6,7 @@ Multi-agent workflows span several specialist sessions and human decisions. A wa
 
 ## Decision
 
-Persist execution state and decision records in SQLite. Serve the operator a current HTTP snapshot with a monotonic position, followed by WebSocket updates. A client reconnects by taking a fresh snapshot. The pilot has a single monitor process.
+Persist execution state and decision records in SQLite. Serve the operator a current HTTP snapshot with a monotonic position, followed by WebSocket updates. A client reconnects by taking a fresh snapshot. The controller deployment uses a single monitor process.
 
 ## Alternatives considered
 
@@ -16,4 +16,4 @@ The documented contract contrasts a current-state stream with notifications that
 
 The operator gets live updates and a recoverable current view after a disconnect. The application has to handle older messages and discard responses from a previously selected project. A multi-instance monitor would need a way to coordinate snapshot and stream positions across instances.
 
-[Multi-agent workflow pilot](../ai-agents.md#multi-agent-workflow-pilot)
+[Multi-agent workflow controller](../ai-agents.md#multi-agent-workflow-controller)

@@ -1,6 +1,6 @@
 # KAWKA Platform Showcase
 
-**Konrad Kossakowski | Senior .NET & Azure Engineer**
+**Konrad Kossakowski | Senior .NET & Azure Engineer | AI-enabled applications**
 
 I build software for Stowarzyszenie Słowian KAWKA, a nonprofit that promotes Slavic culture, to manage membership, finances, craft consignment sales and AI-assisted operations.
 
@@ -10,7 +10,7 @@ I build software for Stowarzyszenie Słowian KAWKA, a nonprofit that promotes Sl
 - **Up to 100 board changes at once.** The API applies them together and lets an agent safely retry a request without duplicating changes.
 - **MT940 bank statement import** lets an operator preview entries, exclude individual transactions and confirm the selection before it is written.
 - **Craft consignment on ARM64.** A Dockerized NestJS service runs on NVIDIA Jetson and generates PDFs with native Chromium.
-- **Eight AI roles** in the multi-agent workflow design. The pilot uses XState and SQLite for resumable execution and gives operators a live review panel.
+- **Multi-agent workflow controller on NVIDIA Jetson.** XState coordinates eight AI roles. SQLite checkpoints let interrupted runs resume, and operators can review progress live.
 - **About 97.5% smaller audio** with WebM/Opus in one local test on a one-minute recording. The Discord bot preserves a meeting mix and synchronized participant tracks.
 
 ## My role
@@ -43,8 +43,8 @@ flowchart LR
 | [Finance](docs/modules/finance.md) | Income, expenses, PDF invoices, MT940 and accounting handoff | Dapper, Azure SQL, Blob Storage | Core deployed |
 | [SOR](docs/modules/sor.md) | Craft consignment, stock, multi-maker receipts and settlements | NestJS, SQL Server, Docker, Chromium | Deployed on Jetson |
 | [Mobile](docs/modules/mobile.md) | Stall sales, receipts and expense submission | Expo, React Native, TypeScript, Entra ID | Demo built, integration in progress |
-| [AI agents](docs/ai-agents.md) | Board automation and operator-supervised workflows | OpenClaw, XState, SQLite, RAG | Board reads verified, workflow pilot in progress |
-| [Meeting notes](docs/modules/meeting-notes.md) | Discord recording, transcription and Markdown/PDF notes | C#, .NET 9, Azure Speech, Azure OpenAI | In progress |
+| [AI agents](docs/ai-agents.md) | Board automation and operator-supervised workflows | OpenClaw, XState, SQLite, RAG | Board connector deployed, controller running on Jetson |
+| [Meeting notes](docs/modules/meeting-notes.md) | Discord recording, transcription and Markdown/PDF notes | C#, .NET 9, Azure Speech, Azure OpenAI | Implemented |
 | [MCP connectors](docs/modules/mcp-connectors.md) | Microsoft To Do tools and a separate Python lab | Model Context Protocol, Azure Functions, Microsoft Graph, Python | To Do locally tested, Python prototype |
 
 ## Engineering highlights
@@ -52,7 +52,7 @@ flowchart LR
 - **Retry safety for agents.** SQL-backed integration tests cover rollback, duplicate delivery, concurrent requests and stale versions. [Batch API decision](docs/decisions/ADR-003-atomic-idempotent-batch-api-for-agents.md)
 - **Auditable financial imports.** Separate MT940 parsing and review from the operator's commit. [Finance](docs/modules/finance.md)
 - **Stock and payment rules.** A receipt can contain goods from several makers. Stock and settlement rules keep physical inventory, finance records and payouts consistent. [SOR](docs/modules/sor.md)
-- **Delivery and testing.** Azure DevOps pull requests and pipelines cover application builds, tests and release packaging. Docker Compose supports deployment to the edge. The codebases include backend unit and SQL integration tests, Angular specs and workflow HTTP/WebSocket and browser tests.
+- **Delivery and testing.** Azure DevOps pull requests and pipelines cover application builds, tests and release packaging. Docker Compose runs containerised edge services and the local CRM test stack. The production CRM API is deployed as an Azure Functions package. The codebases include backend unit and SQL integration tests, Angular specs and workflow HTTP/WebSocket and browser tests.
 
 ## Tech stack
 
