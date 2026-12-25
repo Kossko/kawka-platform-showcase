@@ -27,7 +27,7 @@ flowchart LR
     API --> SOR["NestJS consignment service on ARM64"]
     SOR --> Ledger["SQL Server compatible store"]
     SOR --> PDF["Native Chromium PDF rendering"]
-    Workflow["Node.js and XState workflow pilot"] --> AgentRuntime["OpenClaw specialist sessions"]
+    Workflow["Node.js and XState workflow controller"] --> AgentRuntime["OpenClaw specialist sessions"]
     Workflow --> State["SQLite checkpoints and monitor state"]
     Workflow --> Monitor["Operator view over HTTP and WebSocket"]
     Recorder[".NET Discord bot"] --> Audio["Local recording artifacts"]
@@ -39,7 +39,7 @@ flowchart LR
 1. **Membership and task boards.** The web app signs a user in with Entra ID. Azure Functions authorizes the operation and persists membership, dues and board state in Azure SQL. A separate application identity is used for board automation.
 2. **Finance and attachments.** Relational records describe financial documents and their attachments. Blob Storage holds PDF bytes. The MT940 workflow parses the statement and stages entries for operator review before posting.
 3. **Consignment.** A signed register takes goods into stock. Sales consume available stock. A settled period produces a consignment statement, and acceptance creates a finance expense that tracks payment. The edge service uses an external SQL store.
-4. **Agent workflows.** The board connector sends scoped requests to the CRM. The workflow pilot tracks specialist work, checkpoints and operator decisions in SQLite and publishes a live projection for the panel.
+4. **Agent workflows.** The board connector sends scoped requests to the CRM. The workflow controller runs on NVIDIA Jetson. It tracks specialist work, checkpoints and operator decisions in SQLite and publishes the current state to the operator panel.
 5. **Meeting notes.** The bot captures a mix and participant tracks with a common timeline. Transcription and note generation produce reviewable Markdown and PDF artifacts.
 
 The [security model](security.md) describes the user and agent trust boundaries. The [Azure Functions decision](decisions/ADR-001-azure-functions-backend.md) covers the API hosting choice.
